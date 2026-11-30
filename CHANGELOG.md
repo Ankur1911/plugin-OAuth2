@@ -1,5 +1,8 @@
 ## Changelog
 
+6.1.4
+- Fixed bearer token and HTTP Basic client authentication when PHP runs as CGI/FastCGI and the Authorization header is only available in the server variables (including `REDIRECT_HTTP_AUTHORIZATION`)
+
 6.1.3 - 2026-11-30
 - Hardened the consent screen: an application can only be authorized by the user signed in to Matomo in the browser, and the consent form is tied to that user
 - Updated dependencies
