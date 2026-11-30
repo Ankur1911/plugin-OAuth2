@@ -1,6 +1,6 @@
 ## Changelog
 
-5.4.2
+5.4.2 - 2026-11-30
 - Hardened the consent screen: an application can only be authorized by the user signed in to Matomo in the browser, and the consent form is tied to that user
 - Updated dependencies
 
