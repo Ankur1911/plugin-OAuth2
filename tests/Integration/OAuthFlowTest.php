@@ -119,6 +119,22 @@ class OAuthFlowTest extends \Piwik\Tests\Framework\TestCase\IntegrationTestCase
         $this->assertFalse(OAuth2::createServerRequestFromGlobals()->hasHeader('Authorization'));
     }
 
+    public function test_createServerRequestFromGlobals_keepsContentHeadersWhenGetAllHeadersIsTheStub()
+    {
+        unset($GLOBALS['oauth2_test_request_headers']);
+        $_SERVER['CONTENT_TYPE'] = 'application/x-www-form-urlencoded';
+        $_SERVER['CONTENT_LENGTH'] = '27';
+
+        try {
+            $request = OAuth2::createServerRequestFromGlobals();
+        } finally {
+            unset($_SERVER['CONTENT_TYPE'], $_SERVER['CONTENT_LENGTH']);
+        }
+
+        $this->assertSame('application/x-www-form-urlencoded', $request->getHeaderLine('Content-Type'));
+        $this->assertSame('27', $request->getHeaderLine('Content-Length'));
+    }
+
     public function test_tokenRequest_acceptsClientSecretBasicWhenHeaderOnlyArrivesAsRedirectHttpAuthorization()
     {
         $client = $this->createClientOwnedBy('oauth_basic_auth_owner');
