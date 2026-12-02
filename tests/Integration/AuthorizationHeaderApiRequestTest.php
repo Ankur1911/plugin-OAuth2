@@ -63,7 +63,10 @@ class AuthorizationHeaderApiRequestTest extends \Piwik\Tests\Framework\TestCase\
         $_SERVER['HTTP_AUTHORIZATION'] = 'Bearer ' . $accessToken;
         $GLOBALS['oauth2_test_request_headers'] = ['Host' => 'matomo.example'];
 
-        // what the front controller does for an API request carrying a Bearer header
+        // what the front controller does for an API request carrying a Bearer header. The test case
+        // grants super user access in setUp(), which a real request does not have, and before Matomo
+        // 6.0.0-b3 reloadAuthUsingTokenAuth() does not drop it.
+        Access::getInstance()->setSuperUserAccess(false);
         Request::reloadAuthUsingTokenAuth();
         $this->assertAuthenticatedWithOauth2Token();
 
